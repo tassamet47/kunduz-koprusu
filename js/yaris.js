@@ -16,8 +16,8 @@ export const gelYazi = (k, n) => ({ hiz: `%${n * 4}`, sirt: `+${n * 2}`, kol: `%
 export const fiyat = (k, n) => Math.round({ hiz: 28, sirt: 22, kol: 20, usta: 30, kese: 26 }[k] * 1.5 ** n / 2) * 2;
 export const gerek = b => 330 + Math.min(b, 8) * 25;
 const SIRA = [['duz', 'duz', 'altin', 'kalabalik'], ['altin', 'uzun', 'kalabalik', 'dar'], ['dar', 'altin', 'tomruk', 'uzun'], ['buz', 'buz', 'altin', 'dar'], ['tomruk', 'uzun', 'kalabalik', 'altin']];
-export function parkur(b, i, reis) {
-  const r = rng(b * 977 + i * 131 + (reis ? 71 : 7)), l = SIRA[b < 5 ? b : 1 + (r() * 4 | 0)], oz = b === 3 ? (i % 4 === 2 ? 'altin' : 'buz') : reis ? 'duz' : b === 0 && i < 2 ? 'duz' : l[(i + (b ? 0 : 2)) % l.length], A = b === 0 && i === 0 ? 2 : reis && b > 1 ? 4 : 3;
+export function parkur(b, i, reis, ozz) {
+  const r = rng(b * 977 + i * 131 + (reis ? 71 : 7)), l = SIRA[b < 5 ? b : 1 + (r() * 4 | 0)], oz = ozz || (b === 3 ? (i % 4 === 2 ? 'altin' : 'buz') : reis ? 'duz' : b === 0 && i < 2 ? 'duz' : l[(i + (b ? 0 : 2)) % l.length]), A = b === 0 && i === 0 ? 2 : reis && b > 1 ? 4 : 3;
   const n0 = (b === 0 && i < 2 ? 11 : 13 + Math.min(3, b * .5)) + (oz === 'uzun' ? 6 : 0); let z = 0; const ada = [], kop = [];
   for (let a = 0; a <= A; a++) {
     ada.push({ z0: z, z1: z - (a === A ? 9 : D), y: a * YUK }); if (a === A) break;
