@@ -1,14 +1,15 @@
 // Kunduz, ada ve süs modelleri. Hepsi kodla çizilir; parçalar tek geometriye birleştirilir.
-import * as T from 'three';
-import { rng, W } from './yaris.js?v=1';
+import * as T from 'three'; import { PBR, fxEkle, malzemeler } from './gorsel.js?v=3';
+import { rng, W } from './yaris.js?v=3';
 const C = new T.Color();
+malzemeler({ '#ffc21a #ffd23f #ffe08a': [.26, .7, 0], '#c9d3da': [.28, .85, 0], '#2b2b38': [.2, .1, 0], '#8a5a34 #a9743f #7a4c2c #b98a55': [.78, 0, 0], '#6d4426 #5b3827 #8a5130 #6d4630': [.85, 0, 0] });
 export function bir(l) { // [geometri, renk, x,y,z, sx,sy,sz, rx,ry,rz]
   let n = 0, m = 0; const G = l.map(([g, c, x = 0, y = 0, z = 0, sx = 1, sy = sx, sz = sx, rx = 0, ry = 0, rz = 0]) => { const h = g.index ? g.clone() : g.clone().setIndex([...Array(g.attributes.position.count).keys()]); h.applyMatrix4(new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new T.Vector3(sx, sy, sz))); n += h.attributes.position.count; m += h.index.count; return [h, c]; });
   const P = new Float32Array(n * 3), N = new Float32Array(n * 3), K = new Float32Array(n * 3), I = new Uint32Array(m); let a = 0, b = 0;
   for (const [h, c] of G) { P.set(h.attributes.position.array, a * 3); N.set(h.attributes.normal.array, a * 3); C.set(c); const u = h.attributes.position.count; for (let i = 0; i < u; i++) { K[(a + i) * 3] = C.r; K[(a + i) * 3 + 1] = C.g; K[(a + i) * 3 + 2] = C.b; } h.index.array.forEach((q, i) => I[b + i] = q + a); a += u; b += h.index.count; h.dispose(); }
-  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(N, 3)); g.setAttribute('color', new T.BufferAttribute(K, 3)); g.setIndex(new T.BufferAttribute(I, 1)); return g;
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(N, 3)); g.setAttribute('color', new T.BufferAttribute(K, 3)); g.setIndex(new T.BufferAttribute(I, 1)); return fxEkle(g);
 }
-export const MAT = new T.MeshLambertMaterial({ vertexColors: true });
+export const MAT = new PBR({ vertexColors: true });
 const S = new T.SphereGeometry(1, 16, 12), S2 = new T.SphereGeometry(1, 10, 8), Y = new T.CylinderGeometry(1, 1, 1, 14), KON = new T.ConeGeometry(1, 1, 10), Q = new T.BoxGeometry(1, 1, 1), KP = new T.CapsuleGeometry(1, 1, 4, 10), TOR = new T.TorusGeometry(1, .28, 8, 20), KRI = new T.OctahedronGeometry(1), YAR = new T.SphereGeometry(1, 16, 8, 0, 6.3, 0, 1.6);
 export const RENK = [['#ff7a1a', '#c94f00'], ['#2f7bff', '#1647b8'], ['#a63df0', '#6d1aad'], ['#15b86a', '#08773f'], ['#ff4f8b', '#b81f55'], ['#ffc21a', '#b87f00']], POST = ['#8a5130', '#6d4630', '#a06a3c', '#75503f'];
 export const SAPKA = {

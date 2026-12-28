@@ -1,5 +1,5 @@
-import { Yaris, parkur, odul, fiyat, gerek, GEL, gelYazi, KART, OZEL, GUC, L } from './yaris.js?v=1';
-import * as R from './sahne.js?v=2'; import { SAPKA, RENK, tema } from './model.js?v=1'; import { cal, ses, uyan, vurus, sarki, tempo } from './ses.js?v=1'; import { rng } from './yaris.js?v=1';
+import { Yaris, parkur, odul, fiyat, gerek, GEL, gelYazi, KART, OZEL, GUC, L } from './yaris.js?v=3';
+import * as R from './sahne.js?v=3'; import { SAPKA, RENK, tema } from './model.js?v=3'; import { cal, ses, uyan, vurus, sarki, tempo } from './ses.js?v=3'; import { rng } from './yaris.js?v=3';
 const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)], bic = n => n >= 1e4 ? (n / 1e3).toFixed(1).replace('.', ',') + ' B' : String(Math.round(n));
 const S = Object.assign({ b: 0, i: 0, baraj: 0, pal: 0, up: {}, kart: {}, ezik: 0, renk: 0, sapka: 'yok', ses: 1, muz: 1, ist: { y: 0, w: 0, tah: 0, dev: 0, bar: 0 } }, (() => { try { return JSON.parse(localStorage.kunduz1 || '{}'); } catch { return {}; } })());
 const kay = () => { try { localStorage.kunduz1 = JSON.stringify(S); } catch { } };
