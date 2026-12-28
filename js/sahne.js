@@ -1,6 +1,6 @@
-import * as T from 'three'; import { Hat, PBR, NZ } from './gorsel.js?v=3';
-import { W, D, L, YUK, rng } from './yaris.js?v=3';
-import { bir, birles, MAT, RENK, POST, kunduz, TAHTA, TOMRUK, GUCM, PALAMUT, tema, susler, adaGeo } from './model.js?v=3';
+import * as T from 'three'; import { Hat, PBR, NZ } from './gorsel.js?v=4';
+import { W, D, L, YUK, rng } from './yaris.js?v=4';
+import { bir, birles, MAT, RENK, POST, kunduz, TAHTA, TOMRUK, GUCM, PALAMUT, tema, susler, adaGeo } from './model.js?v=4';
 let rd, sc, ev, cam, isik, golge = true, kal = 0, su, evsu, evust, ren = [0, 1, 2, 3], RL = [], Y = null, ok = false, zam = 0, sak = false;
 const yer = new T.Vector3(), bak = new T.Vector3(), hed = new T.Vector3(), C = new T.Color(), DAL = new T.Color('#c79a66'), GRI = new T.Color('#b9b3a8'), ALT = new T.Color('#ffd63a'), lerp = (a, b, t) => a + (b - a) * t;
 // Sakin kamera: hedef 'pay' kadar uzaklaşmadan kamera kıpırdamaz, sonra yumuşak yayla izler (mide bulantısına karşı; sarsıntı ve ani zoom ekleme)
