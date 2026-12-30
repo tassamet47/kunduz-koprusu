@@ -1,6 +1,6 @@
-import * as T from 'three'; import { Hat, PBR, NZ } from './gorsel.js?v=6';
-import { W, D, L, YUK, rng } from './yaris.js?v=6';
-import { bir, birles, MAT, RENK, POST, kunduz, TAHTA, TOMRUK, GUCM, PALAMUT, tema, susler, adaGeo } from './model.js?v=6';
+import { isinKur, halkaKur } from './dokun.js?v=7'; import * as T from 'three'; import { Hat, PBR, NZ } from './gorsel.js?v=7';
+import { W, D, L, YUK, rng } from './yaris.js?v=7';
+import { bir, birles, MAT, RENK, POST, kunduz, TAHTA, TOMRUK, GUCM, PALAMUT, tema, susler, adaGeo } from './model.js?v=7';
 let rd, sc, ev, cam, isik, golge = true, kal = 0, su, evsu, evust, ren = [0, 1, 2, 3], RL = [], Y = null, ok = false, zam = 0, sak = false;
 const yer = new T.Vector3(), bak = new T.Vector3(), hed = new T.Vector3(), C = new T.Color(), DAL = new T.Color('#c79a66'), GRI = new T.Color('#b9b3a8'), ALT = new T.Color('#ffd63a'), lerp = (a, b, t) => a + (b - a) * t;
 // Sakin kamera: hedef 'pay' kadar uzaklaşmadan kamera kıpırdamaz, sonra yumuşak yayla izler (mide bulantısına karşı; sarsıntı ve ani zoom ekleme)
@@ -71,6 +71,7 @@ export function ciz(dt, ms) { hizOlc(ms); zam += dt; const P = Y.kisi[0], t = su
   const dar = cam.aspect < 1, z = dar ? 1.55 : 1.24; if (son) { son.t += dt; const f = Y.ada[Y.A], q = son.t < .9 ? 0 : 1; hed.set(q ? Math.sin(son.t * .4) * 1.6 : P.x * .6, f.y + (q ? 3.3 : 8), f.z1 + (q ? (dar ? 15.5 : 9.6) : 16)); if (son.t > 1.0 && !son.p) { son.p = 1; podyum(); } yer.lerp(hed, 1 - Math.exp(-dt * 3.2)); hed.set(0, f.y + (dar ? -1.1 : .7), f.z1 + 2.6); bak.lerp(hed, 1 - Math.exp(-dt * 4)); if (son.p && Math.random() < .5 && son.s[0] === 0) kon(f); } else { if (!KM || KM.Y !== Y) KM = { Y, x: P.x * .7, y: P.y, z: P.z }; yay(KM, 'x', P.x * .75, dar ? .6 : 1, dar ? 5.5 : 4.5, dt); yay(KM, 'y', P.y, 0, 3, dt); yay(KM, 'z', P.z, .9, 4.5, dt); yer.set(KM.x, KM.y + 11.2 * z, KM.z + 9.3 * z); bak.set(KM.x, KM.y + .4, KM.z - 2.6 * z); }
   cam.position.copy(yer); cam.lookAt(bak); const d = sc.userData.d; const gx = Math.round(bak.x / 3) * 3, gy = Math.round(bak.y / 2) * 2, gz = Math.round(bak.z / 3) * 3; d.position.set(gx + 9, gy + 22, gz + 9); d.target.position.set(gx, gy, gz - 2); hat.ciz(sc, cam, sc.userData.d); }
 export function isaret(x, y, z) { okM.visible = x !== null; if (x !== null && (Math.abs(okM.position.x - x) > .1 || Math.abs(okM.position.z - z) > .1)) okM.position.set(x, y + 2.3, z); }
+let hlk; const eP = new T.Vector3(); export const ekrana = (x, y, z) => { eP.set(x, y, z).project(cam); return [(eP.x + 1) / 2 * innerWidth, (1 - eP.y) / 2 * innerHeight]; }, isin = (x, y) => isinKur(cam, x, y), hedefCiz = (h, dt) => (hlk ??= halkaKur(sc))(h, dt);
 export function bitir(s) { son = { s, t: 0 }; okM.visible = false; }
 function podyum() { const f = Y.ada[Y.A], z = f.z1 + 2.6; son.s.forEach((id, i) => { const g = kis[id].g; g.position.set([0, -1.75, 1.75, 4][i], f.y + [1.2, .8, .54, 0][i], z); g.rotation.y = i === 3 ? -.3 : 0; }); }
 function kon(f) { const a = (Math.random() - .5) * 9; pl.length < 200 && pl.push({ x: a, y: f.y + 6, z: f.z1 + 2 + Math.random() * 4, vx: Math.random() - .5, vy: -1, vz: 0, c: new T.Color(RENK[Math.random() * 6 | 0][0]), b: .22, t: 0, o: 2.6, r: a, g: 1.2, ko: 1 }); }
