@@ -1,6 +1,6 @@
 // Kunduz, ada ve süs modelleri. Hepsi kodla çizilir; parçalar tek geometriye birleştirilir.
-import * as T from 'three'; import { PBR, fxEkle, malzemeler } from './gorsel.js?v=7';
-import { rng, W } from './yaris.js?v=7';
+import * as T from 'three'; import { PBR, fxEkle, malzemeler } from './gorsel.js?v=8';
+import { rng, W } from './yaris.js?v=8';
 const C = new T.Color();
 malzemeler({ '#ffc21a #ffd23f #ffe08a': [.26, .7, 0], '#c9d3da': [.28, .85, 0], '#2b2b38': [.2, .1, 0], '#8a5a34 #a9743f #7a4c2c #b98a55': [.78, 0, 0], '#6d4426 #5b3827 #8a5130 #6d4630': [.85, 0, 0] });
 export function bir(l) { // [geometri, renk, x,y,z, sx,sy,sz, rx,ry,rz]
@@ -16,11 +16,11 @@ export const SAPKA = {
   yok: ['Şapkasız', 'Hep açık', []],
   baret: ['Baret', '3 yarış bitir', [[YAR, '#ffc21a', 0, .2, 0, .4, .32, .42], [Y, '#ffc21a', 0, .21, .1, .44, .04, .5], [Q, '#fff3c0', 0, .36, 0, .1, .32, .7]]],
   bere: ['Bere', 'Bir yarış kazan', [[YAR, '#e8384f', 0, .16, -.02, .4, .42, .4], [TOR, '#fff', 0, .2, 0, .34, .34, .34, 1.57], [S2, '#fff', 0, .62, -.02, .12]]],
-  yaprak: ['Yaprak', '100 tahta döşe', [[S2, '#5fc53a', .1, .44, 0, .3, .05, .15, 0, .4, .5], [Y, '#3d8a26', 0, .36, 0, .025, .2, .025]]],
+  yaprak: ['Yaprak', '100 odun kes', [[S2, '#5fc53a', .1, .44, 0, .3, .05, .15, 0, .4, .5], [Y, '#3d8a26', 0, .36, 0, .025, .2, .025]]],
   hasir: ['Hasır şapka', '1. barajı bitir', [[Y, '#eccb74', 0, .24, 0, .66, .04, .66], [YAR, '#eccb74', 0, .24, 0, .36, .32, .36], [Y, '#d9483b', 0, .29, 0, .37, .08, .37]]],
   korsan: ['Korsan bandı', '10 rakip devir', [[YAR, '#2b2b38', 0, .13, 0, .4, .3, .4], [S2, '#fff', 0, .3, .36, .1, .09, .04], [S2, '#2b2b38', .36, .16, -.2, .1, .06, .16]]],
   kulaklik: ['Kulaklık', '3. barajı bitir', [[TOR, '#26333c', 0, .06, 0, .42, .42, .3], [Y, '#ff4f8b', .4, 0, 0, .15, .12, .15, 0, 0, 1.57], [Y, '#ff4f8b', -.4, 0, 0, .15, .12, .15, 0, 0, 1.57]]],
-  asci: ['Aşçı şapkası', '1000 tahta döşe', [[Y, '#fff', 0, .34, 0, .3, .26, .3], [S2, '#fff', .13, .54, 0, .23], [S2, '#fff', -.13, .54, .05, .23], [S2, '#fff', 0, .56, -.1, .23]]],
+  asci: ['Aşçı şapkası', '1000 odun kes', [[Y, '#fff', 0, .34, 0, .3, .26, .3], [S2, '#fff', .13, .54, 0, .23], [S2, '#fff', -.13, .54, .05, .23], [S2, '#fff', 0, .56, -.1, .23]]],
   huni: ['Parti hunisi', '20 yarış kazan', [[KON, '#a63df0', 0, .54, 0, .24, .62, .24], [S2, '#ffc21a', 0, .88, 0, .09], [TOR, '#ffc21a', 0, .27, 0, .22, .22, .22, 1.57]]],
   tac: ['Taç', '5. barajı bitir', [[Y, '#ffc21a', 0, .32, 0, .3, .14, .3], ...[0, 1, 2, 3, 4, 5].map(i => [KON, '#ffc21a', Math.sin(i * 1.047) * .25, .47, Math.cos(i * 1.047) * .25, .08, .22, .08]), [S2, '#e8384f', 0, .33, .3, .06]]],
 };
@@ -32,11 +32,22 @@ export function kunduz(ri, post = '#8a5130', sapka = 'yok') {
   const kol = x => ek(gv, [[KP, post, 0, -.17, 0, .1, .17, .1], [S2, ko, 0, -.36, 0, .1]], x, .92, .04), bac = x => ek(gv, [[KP, r, 0, -.08, 0, .14, .12, .14], [S2, ko, 0, -.24, .08, .15, .08, .23]], x, .32, 0); e.kS = kol(.42); e.kL = kol(-.42); e.bS = bac(.2); e.bL = bac(-.2);
   e.kuy = ek(gv, [[S, '#5b3827', 0, 0, -.42, .3, .07, .46], ...[-.62, -.45, -.28].map(z => [Q, '#432718', 0, .066, z, .4, .02, .035]), [Q, '#432718', 0, .07, -.44, .035, .02, .6]], 0, .32, -.28); g.userData.e = e; return g;
 }
-export const TAHTA = (() => { const s = new T.Shape(), w = .45, h = .19, r = .05; s.moveTo(-w + r, -h); s.lineTo(w - r, -h); s.quadraticCurveTo(w, -h, w, -h + r); s.lineTo(w, h - r); s.quadraticCurveTo(w, h, w - r, h); s.lineTo(-w + r, h); s.quadraticCurveTo(-w, h, -w, h - r); s.lineTo(-w, -h + r); s.quadraticCurveTo(-w, -h, -w + r, -h); const g = new T.ExtrudeGeometry(s, { depth: .1, bevelEnabled: true, bevelSize: .025, bevelThickness: .03, bevelSegments: 1, curveSegments: 2 }); g.rotateX(-Math.PI / 2); g.translate(0, .03, 0); return g; })();
+export const ODUN = bir([[Y, '#a9743f', 0, 0, 0, .1, .8, .1, 0, 0, 1.57], [Y, '#f0cf98', .4, 0, 0, .085, .02, .085, 0, 0, 1.57], [Y, '#f0cf98', -.4, 0, 0, .085, .02, .085, 0, 0, 1.57]]);
+// kemirilen ağaçlar: dip (sivri kütük), öz (kemirildikçe incelen yer), gövde ve yaprak ayrı çizilir; hepsi köke göre
+const ICI = '#f3d29a', TIP = [['kat', '#2f8f4a', '#3da657', '#58c46c'], ['palm', '#2f9a52', '#46b765', '#a9743f'], ['top', '#d9622b', '#f0913a', '#ffb54a'], ['kat', '#6fa6bd', '#e4f3fb', '#ffffff'], ['kaktus', '#3f9a5a', '#56b571', '#ff6f9f'], ['top', '#ff8fc0', '#ffb8d8', '#fff0f7'], ['top', '#1f8f7a', '#38c9ac', '#c8fff2'], ['kat', '#3f3238', '#59434a', '#ff7a1e'], ['top', '#c9d8ff', '#ffffff', '#ffe9f4'], ['kri', '#7f6bf0', '#a99bff', '#6fe0ff']], GVD = ['#8a5a34', '#a9743f', '#7a4c2c', '#6d4426', '#3f9a5a', '#fff3f8', '#5b3827', '#33282e', '#b98a55', '#77748f'];
+export const DIP = bir([[Y, '#7a4c2c', 0, .16, 0, 1, .32, 1], [KON, ICI, 0, .47, 0, .94, .34, .94]]), OZ = bir([[Y, ICI, 0, .48, 0, .92, .36, .92]]);
+export function agacGeo(k, h, r) { const [tip, a, b, c] = TIP[k], gv = bir([[new T.CylinderGeometry(r * .62, r, h - .66, 10), GVD[k], 0, .66 + (h - .66) / 2, 0], [KON, ICI, 0, .53, 0, r * .94, .3, r * .94, Math.PI], ...(k === 4 ? [] : [[Y, '#5b3827', r * .8, h * .36, 0, r * .3, .34, r * .3, 0, 0, -.9]])]), R = .4 + h * .062, l = [], y = u => h * u;
+  if (tip === 'kat') [[.5, 1.15, a], [.64, .95, a], [.77, .74, b], [.9, .5, c]].forEach(([u, s, q]) => l.push([KON, q, 0, y(u) + h * .06, 0, R * s, h * .24, R * s]));
+  else if (tip === 'top') [[.5, .8, a, .12], [.64, 1, b, -.14], [.8, .85, b, .12], [.95, .55, c, 0]].forEach(([u, s, q, x], i) => l.push([S2, q, x * R * 2, y(u), (i % 2 ? .1 : -.1) * R * 2, R * s, h * .13 * s + .16, R * s]));
+  else if (tip === 'palm') { for (let i = 0; i < 7; i++) l.push([S2, i % 2 ? a : b, Math.sin(i * .9) * R * 1.05, y(.97), Math.cos(i * .9) * R * 1.05, .22, .07, R * 1.1, .4, i * .9, 0]); l.push([S2, '#7a4c2c', .14, y(.9), .12, .15], [S2, '#7a4c2c', -.14, y(.9), .06, .14]); }
+  else if (tip === 'kaktus') l.push([KP, a, 0, y(.72), 0, r * 1.45, h * .2, r * 1.45], [KP, b, r * 2.7, y(.66), 0, r * .8, h * .09, r * .8], [KP, b, -r * 2.7, y(.56), 0, r * .8, h * .08, r * .8], [Y, b, 0, y(.56), 0, r * .6, r * 5, r * .6, 0, 0, 1.57], [S2, c, 0, y(1) + .1, 0, r * 1.1, r * .7, r * 1.1]);
+  else [[.52, 1, a, .5], [.7, 1.1, b, -.35], [.9, .8, c, .15]].forEach(([u, s, q, x]) => l.push([KRI, q, x * R, y(u), -x * R * .6, R * s * .8, h * .2 * s, R * s * .8, 0, x * 3, x * .5]));
+  return [gv, bir(l)]; }
+export const YAP = k => TIP[k].slice(1);
 export const TOMRUK = bir([[Y, '#8a5a34', 0, 0, 0, .42, 2.4, .42, 1.57], [Y, '#e8c48c', 0, 0, 1.21, .36, .02, .36, 1.57], [Y, '#e8c48c', 0, 0, -1.21, .36, .02, .36, 1.57], [Y, '#6d4426', 0, 0, .6, .45, .16, .45, 1.57], [Y, '#6d4426', 0, 0, -.6, .45, .16, .45, 1.57], [Y, '#b98a55', 0, 0, 1.23, .16, .02, .16, 1.57], [Y, '#b98a55', 0, 0, -1.23, .16, .02, .16, 1.57]]);
 export const GUCM = {
   cizme: bir([[Q, '#e8384f', 0, .3, -.1, .3, .6, .34], [Q, '#e8384f', 0, .1, .1, .3, .22, .62], [Q, '#fff', 0, .58, -.1, .36, .1, .4], [TOR, '#c9d3da', 0, -.12, 0, .17, .17, .2, 1.57], [TOR, '#c9d3da', 0, -.24, 0, .17, .17, .2, 1.57]]),
-  mik: bir([[new T.TorusGeometry(.3, .12, 8, 14, Math.PI), '#e8384f', 0, .25, 0], [Q, '#e8384f', .3, .12, 0, .24, .28, .24], [Q, '#e8384f', -.3, .12, 0, .24, .28, .24], [Q, '#fff', .3, -.08, 0, .25, .16, .25], [Q, '#fff', -.3, -.08, 0, .25, .16, .25]]),
+  celik: bir([[Q, '#eef4f8', -.17, .1, 0, .3, .62, .16], [Q, '#eef4f8', .17, .1, 0, .3, .62, .16], [Q, '#c9d3da', -.17, -.24, .03, .3, .1, .16], [Q, '#c9d3da', .17, -.24, .03, .3, .1, .16], [S2, '#e8384f', 0, .46, 0, .42, .16, .2]]),
   dev: bir([[Y, '#f3ead2', 0, .05, 0, .13, .34, .13], [YAR, '#e8384f', 0, .16, 0, .42, .36, .42], [S2, '#fff', .2, .42, .2, .1, .06, .1], [S2, '#fff', -.24, .38, .1, .1, .07, .1], [S2, '#fff', 0, .5, -.1, .11, .05, .11]]),
   kasa: bir([[Q, '#b9743c', 0, .18, 0, .7, .5, .5], [Q, '#ffc21a', 0, .18, 0, .74, .1, .54], [Q, '#ffc21a', .22, .18, 0, .1, .54, .54], [Q, '#ffc21a', -.22, .18, 0, .1, .54, .54]]),
 };
@@ -54,6 +65,7 @@ export const TEMA = [
   { ad: 'Bulut Nehri', su: ['#8fb8f5', '#c9deff', '#fff'], cim: '#e2eaff', al: '#c4d3fb', to: '#b3c4ee', gok: ['#6fa8f5', '#ffe9f4'], ses: 0, s: ['bulut', 'bulut', 'yildiz', 'cicek'] },
   { ad: 'Ay Kanalı', gece: 1, su: ['#33268f', '#6a55e0', '#c9c0ff'], cim: '#c9c8d6', al: '#a3a1b8', to: '#77748f', gok: ['#0c0a26', '#3a2f70'], ses: 1, s: ['kristal', 'kristal', 'krater', 'yildiz'] },
 ];
+TEMA.forEach((t, i) => t.ag = i);
 export function tema(b) { if (b < 10) return TEMA[b]; const r = rng(b * 7919), a = TEMA[r() * 10 | 0], c = TEMA[r() * 10 | 0], d = TEMA[r() * 10 | 0], x = ['Uzak', 'Saklı', 'Eski', 'Dolambaçlı', 'Sessiz', 'Gümüş', 'Yankılı', 'Kayıp'][r() * 8 | 0], y = ['Boğaz', 'Irmak', 'Kanal', 'Geçit', 'Dere', 'Kıyı'][r() * 6 | 0]; return { ...a, gok: a.gece ? a.gok : c.gece ? a.gok : c.gok, su: d.su, s: [a.s[0], c.s[0], a.s[2], d.s[3]], ad: `${x} ${y}` }; }
 const agac = (y1, y2) => [[Y, '#8a5a34', 0, .5, 0, .13, 1, .13], [S2, y1, 0, 1.45, 0, .72, .7, .72], [S2, y2, .3, 1.85, .12, .46], [S2, y2, -.34, 1.7, .1, .4]], cam = (a, b, c) => [[Y, '#7a4c2c', 0, .3, 0, .14, .6, .14], [KON, a, 0, 1.05, 0, .85, 1.1, .85], [KON, b, 0, 1.65, 0, .66, 1, .66], [KON, c, 0, 2.2, 0, .44, .85, .44]];
 const SUS = {
