@@ -1,6 +1,7 @@
 // Yarışın çekirdeği: ekran bilmez, node'da da çalışır (tools/denge.mjs).
 export const rng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 export const W = 13, D = 13, L = .62, YUK = 2.1, GEN = .5;
+export const TEK = 10, TEKS = 2.5; // sırtındakiyle durmadan 10 tahta döşeyen kısa süre hızlanır
 export const GUC = { cizme: ['Yaylı çizme', 5], mik: ['Mıknatıs', 6], dev: ['Dev kunduz', 6], kasa: ['Tahta sandığı', 0] };
 export const OZEL = {
   duz: null, dar: ['Az köprü', 'Yalnız iki köprü var, kapan geçer.'], buz: ['Kaygan zemin', 'Buzda dönüşler geniş olur, erken dön.'],
@@ -49,7 +50,7 @@ export class Yaris {
     if ((this.gt -= dt) < 0) { this.gt = (this.oz === 'kalabalik' ? 4.5 : 9) + this.r() * 3; const a = this.kisi[this.r() < .6 ? 0 : 1 + (this.r() * 3 | 0)].ada; if (a < this.A && this.gucler.filter(g => g.a === a).length < 3) this.gucler.push({ a, x: -5 + this.r() * 10, z: this.ada[a].z0 - 2 - this.r() * 8, k: ['cizme', 'mik', 'dev', 'kasa'][this.r() * 4 | 0], t: 0 }); }
   }
   yuru(k, dt) {
-    let ix = k.ix, iz = k.iz, m = Math.hypot(ix, iz); if (m > 1) { ix /= m; iz /= m; } if (k.sers > 0) { ix = iz = 0; }
+    if (k.kp < 0 || !k.n) k.tek = 0; let ix = k.ix, iz = k.iz, m = Math.hypot(ix, iz); if (m > 1) { ix /= m; iz /= m; } if (k.sers > 0) { ix = iz = 0; }
     const h = k.hiz * (k.guc.cizme ? 1.45 : 1) * (k.kp >= 0 ? k.kh : 1), kay = this.oz === 'buz' && k.kp < 0 ? 3.2 : 16, q = 1 - Math.exp(-dt * (k.sers > 0 ? 7 : kay)); k.vx += (ix * h - k.vx) * q; k.vz += (iz * h - k.vz) * q;
     let x = k.x + k.vx * dt, z = k.z + k.vz * dt; if (m > .1 && k.sers <= 0) { const y = Math.atan2(k.vx, k.vz); let d = y - k.yon; d = Math.atan2(Math.sin(d), Math.cos(d)); k.yon += d * Math.min(1, dt * 13); }
     if (k.kp >= 0) {
@@ -63,7 +64,7 @@ export class Yaris {
     }
     if (k.n > 0) k.tik = 0; k.x = x; k.z = z; const a = this.ada[k.ada]; k.y = k.kp < 0 ? a.y : a.y + YUK * Math.max(0, Math.min(1, (a.z1 - z) / (this.kop[k.ada][k.kp].n * L)));
   }
-  dose(k, K, i) { const e = K.own[i]; K.own[i] = k.id; if (!(k.usta && this.r() < k.usta)) k.n--; k.say++; if (!k.id) this.doseme++; this.ol.push({ k: 'dose', id: k.id, a: k.ada, j: k.kp, i, e }); }
+  dose(k, K, i) { const e = K.own[i]; K.own[i] = k.id; if (!(k.usta && this.r() < k.usta)) k.n--; k.say++; if ((k.tek = (k.tek || 0) + 1) === TEK) { k.guc.cizme = Math.max(k.guc.cizme || 0, TEKS); this.ol.push({ k: 'tek', id: k.id }); } if (!k.id) this.doseme++; this.ol.push({ k: 'dose', id: k.id, a: k.ada, j: k.kp, i, e }); }
   vardi(k) { this.ol.push({ k: 'ada', id: k.id, a: k.ada }); if (k.ada === this.A) { this.bit = k; this.ol.push({ k: 'bitti', id: k.id }); return; } for (const t of this.tah) if (t.a === k.ada && t.c === k.id && !t.v) { t.t = .05 + this.r() * .7; } k.isi = 'topla'; k.hed = 0; }
   topla() {
     for (const k of this.kisi) { if (k.sers > 0 || k.kp >= 0 || k.ada === this.A) continue; const R = k.guc.mik ? 3.4 : k.kol, R2 = R * R;
