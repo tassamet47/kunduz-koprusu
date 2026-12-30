@@ -8,9 +8,6 @@ let son = 0;
 export const cal = {
   al(k) { if (!c || !on) return; const t = c.currentTime; if (t - son < .03) return; son = t; const m = 62 + PENTA[k % 5] + Math.min(2, k / 5 | 0) * 12; nota(f(m), t, .11, .2, 'triangle', f(m) * 1.02); nota(f(m + 12), t, .05, .07, 'square'); },
   dose(i) { if (!c || !on) return; const t = c.currentTime; nota(210 + i * 9, t, .07, .3, 'triangle', 120 + i * 6); nota(900 + i * 20, t, .025, .06, 'square'); },
-  kem(p) { if (!c || !on) return; const t = c.currentTime; nota(520 + p * 260 + Math.random() * 60, t, .035, .1, 'square', 260); nota(1500 + p * 500, t + .012, .02, .035, 'sawtooth', 700); },
-  cit(b) { if (!c || !on) return; const t = c.currentTime;[0, .05, .085].forEach((d, i) => nota(760 - i * 140 - b * 90, t + d, .05, .16, 'square', 180)); nota(300 - b * 50, t + .1, .5, .07, 'triangle', 90); },
-  in(i, b, v = 1) { if (!c || !on) return; const t = c.currentTime; nota(150 - b * 26, t, .22, .5 * v, 'sine', 44); nota(330 - b * 50, t, .06, .18 * v, 'triangle', 110); if (v === 1) nota(f(64 + PENTA[i % 5] + 12 * (i / 5 | 0)), t + .02, .3, .16, 'triangle'); },
   dus() { if (!c || !on) return; const t = c.currentTime; nota(320, t, .3, .3, 'sawtooth', 70);[0, 1, 2, 3].forEach(i => nota(500 - i * 60, t + .06 + i * .05, .05, .16, 'triangle', 200)); },
   devir() { if (!c || !on) return; const t = c.currentTime; nota(140, t, .16, .35, 'square', 60);[0, 5, 9].forEach((n, i) => nota(f(72 + n), t + .05 + i * .05, .12, .14, 'triangle')); },
   bos() { if (!c || !on) return; nota(190, c.currentTime, .12, .18, 'square', 130); },
