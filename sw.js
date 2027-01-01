@@ -1,5 +1,5 @@
-const CACHE='kunduz-koprusu-v12';
-const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','js/ek.js?v=9','js/ilerleme.js?v=9','lib/three.module.min.js','js/gorsel.js?v=9','js/ui.js?v=9','js/kol.js?v=9','js/dokun.js?v=9','js/sahne.js?v=9','js/model.js?v=9','js/yaris.js?v=9','js/ses.js?v=9'];
+const CACHE='kunduz-koprusu-v13';
+const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','js/ek.js?v=10','js/ilerleme.js?v=10','lib/three.module.min.js','js/gorsel.js?v=10','js/ui.js?v=10','js/coop.js?v=10','oda.js?v=2','peerjs.min.js','js/kol.js?v=10','js/dokun.js?v=10','js/sahne.js?v=10','js/model.js?v=10','js/yaris.js?v=10','js/ses.js?v=10'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('kunduz-koprusu-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const koy=(q,r)=>{if(r.ok||r.type==='opaque'){const c=r.clone();caches.open(CACHE).then(x=>x.put(q,c))}return r};

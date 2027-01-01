@@ -79,14 +79,14 @@ svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-l
 <section class="ek" id="ev">
   <div class="ust"><div class="cz sy plm" aria-label="Palamut"><span id="pal">0</span></div><button class="mb" data-il aria-label="Ödüller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 5.500 8 4s4 0 4 3zM12 7c3 0 5-1.500 4-3s-4 0-4 3z"/></svg></button><button class="mb" data-a="menu" aria-label="Menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
   <div class="nh"><small id="no"></small><h1 id="ad"></h1><div id="bar"><i></i></div><div id="bary" class="cz"></div></div>
-  <div class="alta"><div class="ups" id="ups"></div><button class="byk" id="bas" data-a="bas"></button></div>
+  <div class="alta"><div class="ups" id="ups"></div><button class="byk" id="bas" data-a="bas"></button><button class="birl" data-a="coop">Arkadaşlarınla yarış</button></div>
 </section>
 <section class="ek" id="oyun">
   <div class="hud"><div id="sr" class="cz">1.</div><div id="yol"></div><button class="mb" data-a="menu" aria-label="Duraklat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button></div>
   <div class="cz sy odn" aria-label="Sırtındaki tahta"><span id="tn">0</span></div><div id="gucl"></div>
   <div id="ipu" hidden><b class="cz"></b></div><div id="kol"><i></i></div>
 </section>
-<section class="ek" id="son"><h2 id="s-b"></h2><p id="s-a"></p><div class="bod"><div class="cz" id="s-t"></div><div class="cz" id="s-tl"></div></div><div class="alts"><span class="cz plm" ><i id="s-p" style="font-style:normal"></i></span><span class="cz" id="s-z"></span><span class="cz" id="s-d"></span></div><div id="s-y" hidden></div><button class="byk" id="s-go" data-a="go"></button><button class="pay" data-a="paylas" aria-label="Paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m-4 4 4-4 4 4M5 13v7h14v-7"/></svg></button></section>
+<section class="ek" id="son"><h2 id="s-b"></h2><p id="s-a"></p><div class="bod"><div class="cz" id="s-t"></div><div class="cz" id="s-tl"></div></div><div class="alts"><span class="cz plm" ><i id="s-p" style="font-style:normal"></i></span><span class="cz" id="s-z"></span><span class="cz" id="s-d"></span></div><div id="s-y" hidden></div><div id="s-l"></div><button class="byk" id="s-go" data-a="go"></button><button class="birl" id="s-ev" data-a="birak">Odadan çık</button><button class="pay" data-a="paylas" aria-label="Paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m-4 4 4-4 4 4M5 13v7h14v-7"/></svg></button></section>
 <div id="yaz" aria-hidden="true"></div>
 </main>
 <div id="pen" role="dialog" aria-modal="true"><div class="kutu">
@@ -102,7 +102,8 @@ svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-l
 <div id="rut" role="status"></div><div id="toast" role="status"></div><div id="perde"></div>
 <div id="hgi" aria-hidden="true"><h1><span style="--i:0;--c:#ff7a1a">K</span><span style="--i:1;--c:#2f7bff">U</span><span style="--i:2;--c:#a63df0">N</span><span style="--i:3;--c:#15b86a">D</span><span style="--i:4;--c:#ff7a1a">U</span><span style="--i:5;--c:#2f7bff">Z</span><hr><span style="--i:7;--c:#15b86a">K</span><span style="--i:8;--c:#ff7a1a">Ö</span><span style="--i:9;--c:#2f7bff">P</span><span style="--i:10;--c:#a63df0">R</span><span style="--i:11;--c:#15b86a">Ü</span><span style="--i:12;--c:#ff7a1a">S</span><span style="--i:13;--c:#2f7bff">Ü</span></h1></div>
 <script>document.getElementById('hgi').addEventListener('pointerdown',function(){this.classList.add('git')})</script>
-<script type="module" src="js/ui.js?v=9"></script>
+<script src="oda.js?v=2"></script>
+<script type="module" src="js/ui.js?v=10"></script>
 <!-- HAK:start (tools/seo.mjs üretir) -->
 <section id="hg1-hak" data-ad="Kunduz Köprüsü" hidden style="display:none"><h2>Kunduz Köprüsü hakkında</h2><div><p>Kunduz Köprüsü bir köprü yarışı oyunu. Kendi renginden tahta toplar, sırtına yığar, adalar arasına köprü kurar ve üç kunduzdan önce bitişe varmaya çalışırsın. Tahtası çok olan, çarpıştığı rakibi devirir.</p><p>Yarışta döşediğin her tahta evdeki barajını büyütür, kaybettiğin yarış da işe yarar. Baraj dolunca nehrin reisiyle yarışır, kalıcı bir kart seçer ve yeni nehre geçersin.</p><p>Ana oyunun yanında Günün Parkuru, Omuz Omuza ve Buz Pisti gibi kısa modlar açılır. Her gün yenilenen görevler, haftalık görevler, başarımlar, günlük hediye ve bilgi kartlarından oluşan bir albüm var. Kaydını bir kodla başka cihaza taşıyabilir, yazıyı büyütüp hareketi azaltabilirsin.</p><h3>Benzer ücretsiz oyunlar</h3><ul><li><a href="https://tassamet47.github.io/tamu-kapisi/">Tamu Kapısı: Türk mitolojisi oyunu</a></li><li><a href="https://tassamet47.github.io/dipsiz/">Dipsiz: kara delik oyunu</a></li><li><a href="https://tassamet47.github.io/kazan-kepce/">Kazan Kepçe: canavar besleme oyunu</a></li><li><a href="https://tassamet47.github.io/kutsal-diyar/">Kutsal Diyar: köy kurma oyunu</a></li><li><a href="https://tassamet47.github.io/kose-donmece/">Köşe Dönmece: zengin olma oyunu</a></li><li><a href="https://tassamet47.github.io/kafa-hizasi/">Kafa Hizası: Valorant aim geliştirme sitesi</a></li></ul></div></section>
 <!-- HAK:end -->

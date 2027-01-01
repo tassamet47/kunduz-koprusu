@@ -1,6 +1,6 @@
-import { isinKur, halkaKur } from './dokun.js?v=9'; import * as T from 'three'; import { Hat, PBR, NZ } from './gorsel.js?v=9';
-import { W, D, L, YUK, rng } from './yaris.js?v=9';
-import { bir, birles, MAT, RENK, POST, kunduz, TAHTA, TOMRUK, GUCM, PALAMUT, tema, susler, adaGeo } from './model.js?v=9';
+import { isinKur, halkaKur } from './dokun.js?v=10'; import * as T from 'three'; import { Hat, PBR, NZ } from './gorsel.js?v=10';
+import { W, D, L, YUK, rng } from './yaris.js?v=10';
+import { bir, birles, MAT, RENK, POST, kunduz, TAHTA, TOMRUK, GUCM, PALAMUT, tema, susler, adaGeo } from './model.js?v=10';
 let rd, sc, ev, cam, isik, golge = true, kal = 0, su, evsu, evust, ren = [0, 1, 2, 3], RL = [], Y = null, ok = false, zam = 0, sak = false;
 const yer = new T.Vector3(), bak = new T.Vector3(), hed = new T.Vector3(), C = new T.Color(), DAL = new T.Color('#c79a66'), GRI = new T.Color('#b9b3a8'), ALT = new T.Color('#ffd63a'), lerp = (a, b, t) => a + (b - a) * t;
 // Sakin kamera: hedef 'pay' kadar uzaklaşmadan kamera kıpırdamaz, sonra yumuşak yayla izler (mide bulantısına karşı; sarsıntı ve ani zoom ekleme)
@@ -32,7 +32,7 @@ export function boyut() { const w = innerWidth, h = innerHeight, o = Math.min(de
 export function kalite(k) { return 0; }
 const at = g => { g.traverse(o => { if (o.isMesh && o.geometry !== GUCM.cizme) o.geometry.dispose(); }); g.clear(); }; let eskiKut = null;
 const isikla = (s, t) => { s.background?.dispose?.(); s.background = gok(t); s.fog = new T.Fog(t.gok[1], 34, 80); hat.cevre(s, { ust: t.gok[0], ufuk: t.gok[1], yer: '#7fa56a', gun: '#fff3dc', yon: new T.Vector3(9, 20, 13), gece: t.gece, g: t.gece ? 1.2 : .6 }); s.userData.h.intensity = t.gece ? 1.75 : 1.75; s.userData.h.color.set(t.gece ? '#c9d4ff' : '#ffffff'); s.userData.d.intensity = t.gece ? 1.45 : 1.75; };
-export function renkler(r) { ren = [r, ...[0, 1, 2, 3, 4, 5].filter(x => x !== r).slice(0, 3)]; if (r > 2) ren = [r, 1, 0, r === 3 ? 2 : 3]; RL = ren.map(i => new T.Color(RENK[i][0])); return ren; }
+export function renkler(r, L) { ren = [r, ...[0, 1, 2, 3, 4, 5].filter(x => x !== r).slice(0, 3)]; if (r > 2) ren = [r, 1, 0, r === 3 ? 2 : 3]; if (L) ren = L; RL = ren.map(i => new T.Color(RENK[i][0])); return ren; }
 export function kur(y, S) {
   Y = y; son = null; tm = tema(y.b); at(dun); kis = []; ucan = []; pl = []; pop.clear(); gucM.clear(); tomM = []; isikla(sc, tm); suBoya(su.material, tm); const r = rng(y.tohum + 5), R = su.material.uniforms.r.value; R.forEach(v => v.set(0, 9999, 0, 0)); const G = [], sy = -1.1; su.position.y = sy;
   y.ada.forEach((a, k) => { const d = a.z0 - a.z1, z = (a.z0 + a.z1) / 2, g = adaGeo(W + 2.6, d, a.y + 1.6, tm); g.translate(0, a.y, z); G.push(g); R[k].set(0, z, W / 2 + 1.3, d / 2); const l = []; for (const s of [-1, 1]) for (let q = a.z0 - 1.2; q > a.z1 + 1; q -= 1.7 + r() * 1.6) l.push([s * (W / 2 + .75), a.y, q, .72]); if (k === 0) for (let x = -6; x < 6.5; x += 1.9) l.push([x, a.y, a.z0 - .25, .5]); const s = susler(tm, r, l); if (s) G.push(s); });

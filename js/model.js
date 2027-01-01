@@ -1,6 +1,6 @@
 // Kunduz, ada ve süs modelleri. Hepsi kodla çizilir; parçalar tek geometriye birleştirilir.
-import * as T from 'three'; import { PBR, fxEkle, malzemeler } from './gorsel.js?v=9';
-import { rng, W } from './yaris.js?v=9';
+import * as T from 'three'; import { PBR, fxEkle, malzemeler } from './gorsel.js?v=10';
+import { rng, W } from './yaris.js?v=10';
 const C = new T.Color();
 malzemeler({ '#ffc21a #ffd23f #ffe08a': [.26, .7, 0], '#c9d3da': [.28, .85, 0], '#2b2b38': [.2, .1, 0], '#8a5a34 #a9743f #7a4c2c #b98a55': [.78, 0, 0], '#6d4426 #5b3827 #8a5130 #6d4630': [.85, 0, 0] });
 export function bir(l) { // [geometri, renk, x,y,z, sx,sy,sz, rx,ry,rz]
